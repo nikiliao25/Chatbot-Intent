@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot — Intent Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-content">
+                <h1>🤖 ChatBot</h1>
+                <p>Powered by TF-IDF &amp; Cosine Similarity • Intent Recognition</p>
+            </div>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div class="suggestions" id="suggestions">
+            <button class="chip" onclick="sendSuggestion(this)">What is Python?</button>
+            <button class="chip" onclick="sendSuggestion(this)">Tell me a joke</button>
+            <button class="chip" onclick="sendSuggestion(this)">What is machine learning?</button>
+            <button class="chip" onclick="sendSuggestion(this)">What can you do?</button>
+            <button class="chip" onclick="sendSuggestion(this)">What is TF-IDF?</button>
+            <button class="chip" onclick="sendSuggestion(this)">How do I learn programming?</button>
+        </div>
+
+        <!-- Message Area -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    Hello! I'm ChatBot, your AI assistant. I can answer questions about
+                    programming, AI, web development, and more. Try typing a question
+                    or click a suggestion above!
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+            <span></span><span></span><span></span>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Type your message..."
+                autocomplete="off"
+                onkeypress="if(event.key==='Enter') sendMessage();"
+            >
+            <button id="sendBtn" onclick="sendMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13"/>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
